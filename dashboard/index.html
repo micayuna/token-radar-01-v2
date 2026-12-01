@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Token Radar — 219 pre-token protocols ranked by implied launch value</title>
+<link rel="stylesheet" href="app.css">
+</head>
+<body>
+<header class="masthead">
+  <div class="masthead-top">
+    <div>
+      <p class="kicker">TOKEN RADAR &middot; PRE-TOKEN PROTOCOLS &middot; SNAPSHOT 2026-11-14</p>
+      <h1>Which protocol is worth farming next?</h1>
+      <p class="lede">219 protocols that record no token yet, ranked by what their launch would be worth if their record stayed as it is. Every row carries a concrete farm plan with costs and times. Values are this radar&rsquo;s own estimates &mdash; not a prediction that a token will be issued.</p>
+    </div>
+    <div class="cover-note">
+      <p class="cover-label">READ THIS FIRST</p>
+      <p>Rank 1 is the most valuable launch on this board. &ldquo;Records no token&rdquo; means the snapshot carries no token for the protocol &mdash; it is not proof the protocol has none. Costs in farm steps are estimates.</p>
+    </div>
+  </div>
+  <dl class="stats" id="stats">
+    <div><dt>Protocols ranked</dt><dd id="stat-rows">&ndash;</dd></div>
+    <div><dt>Watchlist covered</dt><dd id="stat-watch">&ndash;</dd></div>
+    <div><dt>Total TVL on board</dt><dd id="stat-tvl">&ndash;</dd></div>
+    <div><dt>Total implied value</dt><dd id="stat-implied">&ndash;</dd></div>
+    <div><dt>Snapshot date</dt><dd id="stat-date">&ndash;</dd></div>
+  </dl>
+</header>
+
+<main>
+  <section class="controls" aria-label="Filter and sort">
+    <label>Search <input id="q" type="search" placeholder="Protocol, category or chain&hellip;" autocomplete="off"></label>
+    <label>Category <select id="f-category"><option value="">All categories</option></select></label>
+    <label>Chain <select id="f-chain"><option value="">All chains</option></select></label>
+    <label>Sort by
+      <select id="f-sort">
+        <option value="value">Implied value (high to low)</option>
+        <option value="tvl">TVL (high to low)</option>
+        <option value="growth">7-day growth (high to low)</option>
+        <option value="age">Age (oldest first)</option>
+        <option value="name">Name (A to Z)</option>
+      </select>
+    </label>
+    <label class="check"><input id="f-watch" type="checkbox"> Watchlist only (40)</label>
+    <p class="count" id="count"></p>
+  </section>
+
+  <section class="board-wrap">
+    <table class="board" id="board">
+      <thead>
+        <tr>
+          <th class="num">#</th>
+          <th>Protocol</th>
+          <th>Category</th>
+          <th>Chains</th>
+          <th class="num">TVL</th>
+          <th class="num">7d</th>
+          <th class="num">Age</th>
+          <th class="num">Implied value</th>
+          <th class="num">Farm steps</th>
+        </tr>
+      </thead>
+      <tbody id="rows"></tbody>
+    </table>
+    <p class="hint">Click any row to open its detail view: the value breakdown, the full farm plan and what to watch.</p>
+  </section>
+
+  <aside class="detail" id="detail" aria-live="polite">
+    <p class="detail-empty">Select a protocol above to see its detail view.</p>
+  </aside>
+
+  <section class="method" aria-label="How the value is built">
+    <h2>How the implied value is built</h2>
+    <p>Every value on this board is computed from the snapshot&rsquo;s own figures, never from a list of names:</p>
+    <p class="formula">implied value = TVL &times; category multiple &times; growth factor &times; age factor &times; chain factor</p>
+    <ul>
+      <li><strong>TVL</strong> &mdash; the protocol&rsquo;s total value locked, in whole dollars, as the snapshot records it.</li>
+      <li><strong>Category multiple</strong> &mdash; an assumed FDV/TVL multiple per category (Lending 0.38&times;, Dexs 0.34&times;, AI Agents 0.40&times;, Meme 0.18&times;, most others 0.24&ndash;0.36&times;). These are this radar&rsquo;s own assumptions, stated here, not market prices.</li>
+      <li><strong>Growth factor</strong> &mdash; from the 7-day TVL change, clamped to &minus;50%..+100%: 0.75&times; at &minus;50%, 1.50&times; at +100%.</li>
+      <li><strong>Age factor</strong> &mdash; years since the snapshot first listed the protocol: 2+ years 1.15&times;, 1&ndash;2 years 1.08&times;, 6&ndash;12 months 1.00&times;, under 6 months 0.92&times;. A long run with no token is the launch signal.</li>
+      <li><strong>Chain factor</strong> &mdash; 4+ chains 1.12&times;, 3 chains 1.08&times;, 2 chains 1.03&times;, 1 chain 1.00&times;.</li>
+    </ul>
+    <h3>What is on this board, and what is not</h3>
+    <ul>
+      <li>Only protocols that <strong>record no token</strong> (no CoinGecko id and no symbol in the snapshot) are ranked. Protocols whose token already trades are excluded &mdash; their launch already happened.</li>
+      <li>Centralized exchanges (CEX), official canonical bridges, generic bridges and liquid-staking products are excluded: they are wrapped or exchange-custodied assets, not farmable on-chain protocols &mdash; and no watchlist protocol has any of these four categories, so the exclusion matches the competition&rsquo;s own bar for what is worth farming.</li>
+      <li>The 40-protocol watchlist (TVL at or above $50,000,000, no token recorded, not a wrapped, staked or bridged product) is the floor, not the ceiling: 179 further pre-token protocols below the floor are ranked with it.</li>
+      <li>Farm steps are concrete actions with estimated costs and times. They are a starting plan, not financial advice, and not a promise of any airdrop.</li>
+    </ul>
+  </section>
+</main>
+
+<footer>
+  <p>Source: DefiLlama public protocols data, fetched 2026-11-14. Snapshot as-of 2026-11-14. This dashboard renders with no network. Implied values are this entry&rsquo;s own claims, never make.fun&rsquo;s.</p>
+</footer>
+
+<script src="z-data.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
